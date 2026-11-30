@@ -1,0 +1,31 @@
+---
+- name: Demonstrate Ansible Modules
+  hosts: local
+  become: true
+
+  tasks:
+
+    - name: Install tree
+      ansible.builtin.apt:
+        name: tree
+        state: present
+        update_cache: true
+
+    - name: Create FinTech directory
+      ansible.builtin.file:
+        path: /opt/fintech-demo
+        state: directory
+        mode: '0755'
+
+    - name: Create application information file
+      ansible.builtin.copy:
+        content: "FinTech application server managed by Ansible\n"
+        dest: /opt/fintech-demo/info.txt
+        mode: '0644'
+
+    - name: Create application user
+      ansible.builtin.user:
+        name: fintechapp
+        shell: /bin/bash
+        create_home: true
+        state: present
