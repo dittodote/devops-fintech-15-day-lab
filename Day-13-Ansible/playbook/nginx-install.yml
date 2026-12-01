@@ -1,0 +1,42 @@
+---
+- name: Configure FinTech Web Server
+  hosts: local
+  become: true
+
+  tasks:
+
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Start Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Create website directory
+      ansible.builtin.file:
+        path: /var/www/fintech
+        state: directory
+        mode: '0755'
+
+    - name: Deploy website
+      ansible.builtin.copy:
+        content: |
+          <html>
+          <head>
+            <title>FinTech Application</title>
+          </head>
+          <body>
+            <h1>FinTech Application Server</h1>
+            <p>Deployed using Ansible Automation.</p>
+          </body>
+          </html>
+        dest: /var/www/fintech/index.html
+        mode: '0644'
