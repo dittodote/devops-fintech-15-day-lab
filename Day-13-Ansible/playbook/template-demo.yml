@@ -1,0 +1,17 @@
+---
+- name: Generate FinTech Configuration
+  hosts: local
+  become: true
+
+  vars:
+    app_name: fintech-payment
+    environment: development
+    app_port: 8088
+
+  tasks:
+
+    - name: Generate application configuration
+      ansible.builtin.template:
+        src: ../templates/fintech.conf.j2
+        dest: /opt/fintech-demo/fintech.conf
+        mode: '0644'

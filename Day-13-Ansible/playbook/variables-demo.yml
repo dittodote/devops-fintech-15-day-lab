@@ -1,0 +1,22 @@
+---
+- name: Ansible Variables Demo
+  hosts: local
+
+  vars:
+    app_name: fintech-payment
+    environment: development
+    app_port: 8088
+
+  tasks:
+
+    - name: Display application name
+      ansible.builtin.debug:
+        msg: "Application: {{ app_name }}"
+
+    - name: Display environment
+      ansible.builtin.debug:
+        msg: "Environment: {{ environment }}"
+
+    - name: Display application port
+      ansible.builtin.debug:
+        msg: "Application port: {{ app_port }}"
