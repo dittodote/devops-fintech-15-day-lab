@@ -5,11 +5,16 @@
 
   tasks:
 
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
     - name: Install tree
       ansible.builtin.apt:
         name: tree
         state: present
-        update_cache: true
+        update_cache: false
 
     - name: Create FinTech directory
       ansible.builtin.file:
