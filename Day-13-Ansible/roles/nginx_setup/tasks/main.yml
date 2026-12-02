@@ -1,0 +1,49 @@
+---
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+- name: Ensure website directory exists
+  ansible.builtin.file:
+    path: "{{ app_directory }}"
+    state: directory
+    mode: '0755'
+
+- name: Deploy FinTech website
+  ansible.builtin.copy:
+    content: |
+      <html>
+      <head><title>FinTech Payment</title></head>
+      <body>
+        <h1>FinTech Payment Application</h1>
+        <p>Managed using Ansible Roles.</p>
+      </body>
+      </html>
+    dest: "{{ app_directory }}/index.html"
+    mode: '0644'
+
+- name: Configure Nginx website
+  ansible.builtin.template:
+    src: fintech-site.conf.j2
+    dest: /etc/nginx/sites-available/fintech-payment
+    mode: '0644'
+  notify: Restart Nginx
+
+- name: Enable FinTech website
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/fintech-payment
+    dest: /etc/nginx/sites-enabled/fintech-payment
+    state: link
+  notify: Restart Nginx
+
+- name: Ensure Nginx is running
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Validate Nginx configuration
+  ansible.builtin.command: nginx -t
+  changed_when: false

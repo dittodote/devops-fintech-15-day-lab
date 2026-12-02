@@ -1,0 +1,4 @@
+---
+app_name: fintech-payment
+app_port: 8088
+app_directory: /var/www/fintech
