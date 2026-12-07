@@ -1,0 +1,8 @@
+---
+- name: Correct playbook
+  hosts: local
+
+  tasks:
+    - name: Test
+      ansible.builtin.debug:
+        msg: "Hello"
